@@ -5,10 +5,23 @@ import { scrollToSection } from '../utils/scrollTo';
 
 export default function Programs() {
       const [activeFilter, setActiveFilter] = useState('TODOS');
+      const [activeVideo, setActiveVideo] = useState(null);
 
       const filteredPrograms = activeFilter === 'TODOS'
             ? programs
             : programs.filter((program) => program.tag.includes(activeFilter));
+
+      const playCardVideo = (event, videoSrc) => {
+            setActiveVideo(videoSrc);
+            event.currentTarget.closest('.program-card')?.querySelector('video')?.play().catch(() => {});
+      };
+
+      const stopCardVideo = (event, videoSrc) => {
+            const video = event.currentTarget.closest('.program-card')?.querySelector('video');
+            video?.pause();
+            if (video) video.currentTime = 0;
+            setActiveVideo((current) => current === videoSrc ? null : current);
+      };
 
       return (
             <section className="programs section-pad" id="treinos">
@@ -35,34 +48,35 @@ export default function Programs() {
                   <div className="program-grid wrap">
                         {filteredPrograms.map((item) => (
                               <article
-            className={`program-card ${item.video ? 'has-video' : ''}`}
+            className={`program-card ${item.videoSrc ? 'has-video' : ''}`}
                                     key={item.number}
+                                    data-video-src={item.videoSrc}
                                     style={{ backgroundImage: 'linear-gradient(0deg,rgba(0,0,0,.87),transparent 68%)' }}
-            onMouseEnter={(event) => {
-              const video = event.currentTarget.querySelector('video');
-              if (video) video.play().catch(() => {});
-            }}
-            onMouseLeave={(event) => {
-              const video = event.currentTarget.querySelector('video');
-              if (video) {
-                video.pause();
-                video.currentTime = 0;
-              }
-            }}
+            onMouseEnter={(event) => item.videoSrc && playCardVideo(event, item.videoSrc)}
+            onMouseLeave={(event) => item.videoSrc && stopCardVideo(event, item.videoSrc)}
+            onTouchStart={(event) => item.videoSrc && playCardVideo(event, item.videoSrc)}
                               >
-            {item.video && <video className="program-video" src={item.video} muted loop playsInline preload="metadata" />}
+            {item.videoSrc && (
+              <>
+                  <video
+                    className="program-video"
+                    src={item.videoSrc}
+                    title={`Vídeo de treino 26.gym: ${item.tag}`}
+                    autoPlay={activeVideo === item.videoSrc}
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                  />
+              </>
+            )}
                                     <span className="card-top"><span>{item.tag}</span><span>{item.number}</span></span>
                                     <h3>{item.title}</h3>
-            {item.video ? (
+            {item.videoSrc ? (
               <button
                 className="card-play"
                 aria-label={`Reproduzir vídeo: ${item.tag}`}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  const video = event.currentTarget.closest('.program-card').querySelector('video');
-                  if (video.paused) video.play().catch(() => {});
-                  else video.pause();
-                }}
+                onClick={(event) => { event.stopPropagation(); playCardVideo(event, item.videoSrc); }}
               >
                 <Play size={16} fill="currentColor" />
               </button>

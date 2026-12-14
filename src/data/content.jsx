@@ -1,17 +1,17 @@
-import reel1 from '../assets/reels1.mp4';
-import reel2 from '../assets/reels2.mp4';
-import reel3 from '../assets/reels3.mp4';
-import reel4 from '../assets/reels4.mp4';
+import reels1 from '../assets/reels1.mp4';
+import reels2 from '../assets/reels2.mp4';
+import reels3 from '../assets/reels3.mp4';
+import reels4 from '../assets/reels4.mp4';
 
 export const photos = {
       heroPoster: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2200&q=90',
 };
 
 export const programs = [
-  { tag: 'FORÇA', title: <>Fica mais forte.<br /><em>Um treino de cada vez.</em></>, video: reel1, number: '01' },
-  { tag: 'PERSONAL TRAINING', title: <>O plano certo.<br /><em>Feito para ti.</em></>, video: reel2, number: '02' },
-  { tag: 'CONDIÇÃO FÍSICA', title: <>Mais energia<br /><em>para a tua vida.</em></>, video: reel3, number: '03' },
-  { tag: 'TREINO LIVRE', title: <>O teu ritmo.<br /><em>As tuas regras.</em></>, video: reel4, number: '04' },
+  { tag: 'FORÇA', title: <>Fica mais forte.<br /><em>Um treino de cada vez.</em></>, videoSrc: reels1, number: '01' },
+  { tag: 'PERSONAL TRAINING', title: <>O plano certo.<br /><em>Feito para ti.</em></>, videoSrc: reels2, number: '02' },
+  { tag: 'CONDIÇÃO FÍSICA', title: <>Mais energia<br /><em>para a tua vida.</em></>, videoSrc: reels3, number: '03' },
+  { tag: 'TREINO LIVRE', title: <>O teu ritmo.<br /><em>As tuas regras.</em></>, videoSrc: reels4, number: '04' },
 ];
 
 export const plans = [

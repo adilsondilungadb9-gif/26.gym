@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Activity, ArrowDown, ArrowRight, ArrowUpRight, Dumbbell, HeartPulse, Menu, MessageCircle, Play, Sparkles, Trophy, UsersRound, X } from 'lucide-react';
 import { photos } from '../data/content';
+import heroVideo from '../assets/hero.mp4';
 import { scrollToSection } from '../utils/scrollTo';
 import Brand from './Brand';
-import heroVideo from '../assets/hero.mp4';
 
 const highlights = [
   { label: 'Clientes', icon: UsersRound, target: 'eventos' },
@@ -26,10 +26,17 @@ export default function Hero() {
       };
 
       return (
-            <section className="hero" id="inicio">
-                  <video className="hero-video" autoPlay muted loop playsInline aria-hidden="true" poster={photos.heroPoster}>
-                        <source src={heroVideo} type="video/mp4" />
-                  </video>
+            <section className="hero" id="inicio" style={{ backgroundImage: `url(${photos.heroPoster})` }}>
+                  <video
+                        className="hero-video"
+                        src={heroVideo}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="auto"
+                        aria-hidden="true"
+                  />
                   <header className="nav wrap">
                         <Brand />
 
