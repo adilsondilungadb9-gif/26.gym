@@ -1,0 +1,16 @@
+stages:
+  - deploy
+
+deploy-pages:
+  stage: deploy
+  image: node:22-alpine
+  script:
+    - npm ci
+    - npm run build -- --outDir public
+  pages:
+    publish: public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
